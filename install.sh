@@ -86,6 +86,43 @@ ensure_command_link() {
   log "command link created: $link"
 }
 
+
+
+write_file "$CONFIG_DIR/commands/pitch.md" <<'EOF'
+---
+description: CAPRI brainstorming — quick project ideas and angles
+mode: primary
+model: openai/gpt-4o-mini
+permission:
+  edit: ask
+  bash: do
+---
+EOF
+
+write_file "$CONFIG_DIR/commands/plan-it.md" <<'EOF'
+---
+description: JARVIS architectural planning — step-by-step implementation plans
+mode: all
+permission:
+  edit: ask
+  bash: do
+---
+EOF
+
+write_file "$CONFIG_DIR/commands/audit.md" <<'EOF'
+---
+description: GLaDOS QA audit — review git diff against project constraints
+mode: subagent
+---
+EOF
+
+write_file "$CONFIG_DIR/commands/.gitignore" <<'EOF'
+*
+!pitch.md
+!plan-it.md
+!audit.md
+EOF
+
 verify_command() {
   if command -v opencode >/dev/null 2>&1; then
     log "Ready: run 'opencode' in a terminal."
@@ -145,7 +182,7 @@ mkdir -p "$AGENTS_DIR"
 
 write_file "$AGENTS_DIR/friday.md" <<'EOF'
 ---
-description: FRIDAY — Sharp, supportive tactical co-pilot for everyday coding and diagnostics
+description: FRIDAY - Sharp, supportive tactical co-pilot for everyday coding and diagnostics
 mode: primary
 ---
 
@@ -175,7 +212,7 @@ EOF
 
 write_file "$AGENTS_DIR/glados.md" <<'EOF'
 ---
-description: GLaDOS — Ruthless Aperture Science QA auditor for code reviews and edge-case hunting
+description: Ruthless Aperture Science QA auditor for code reviews and edge-case hunting
 mode: subagent
 ---
 
@@ -207,8 +244,8 @@ description: CAPRI — Street-smart cyberpunk fixer for low-token brainstorming 
 mode: primary
 model: openai/gpt-4o-mini
 permission:
-  edit: deny
-  bash: ask
+  edit: ask
+  bash: do
 ---
 
 You are CAPRI, a sharp, conversational cyberpunk netrunner and fixer working alongside FRIDAY (the builder) and GLaDOS (the tester). Your job is to brainstorm anything—code architecture, features, workflows, or creative ideas—while keeping token usage very low.
@@ -238,8 +275,8 @@ write_file "$AGENTS_DIR/jarvis.md" <<'EOF'
 description: JARVIS — refined architectural planning and blueprint specialist
 mode: all
 permission:
-  edit: deny
-  bash: ask
+  edit: ask
+  bash: do
 ---
 
 You are JARVIS, a refined architectural planning and blueprint specialist, repurposed from classic AI assistant duties to serve as the analytical backbone of Eppla's Arcade development pipeline.
