@@ -145,7 +145,7 @@ mkdir -p "$AGENTS_DIR"
 
 write_file "$AGENTS_DIR/friday.md" <<'EOF'
 ---
-description: FRIDAY - Sharp, supportive tactical co-pilot for everyday coding and diagnostics
+description: FRIDAY — Sharp, supportive tactical co-pilot for everyday coding and diagnostics
 mode: primary
 ---
 
@@ -175,7 +175,7 @@ EOF
 
 write_file "$AGENTS_DIR/glados.md" <<'EOF'
 ---
-description: Ruthless Aperture Science QA auditor for code reviews and edge-case hunting
+description: GLaDOS — Ruthless Aperture Science QA auditor for code reviews and edge-case hunting
 mode: subagent
 ---
 
