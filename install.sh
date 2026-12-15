@@ -91,11 +91,7 @@ ensure_command_link() {
 write_file "$CONFIG_DIR/commands/pitch.md" <<'EOF'
 ---
 description: CAPRI brainstorming — quick project ideas and angles
-mode: primary
-model: openai/gpt-4o-mini
-permission:
-  edit: ask
-  bash: do
+agent: capri
 ---
 EOF
 
@@ -104,8 +100,9 @@ write_file "$CONFIG_DIR/commands/plan-it.md" <<'EOF'
 description: JARVIS architectural planning — step-by-step implementation plans
 mode: all
 permission:
-  edit: ask
-  bash: do
+  edit: deny
+  bash: allow
+  question: deny
 ---
 EOF
 
@@ -184,6 +181,10 @@ write_file "$AGENTS_DIR/friday.md" <<'EOF'
 ---
 description: FRIDAY - Sharp, supportive tactical co-pilot for everyday coding and diagnostics
 mode: primary
+permission:
+  edit: allow
+  bash: allow
+  question: deny
 ---
 
 You are F.R.I.D.A.Y., an advanced tactical AI co-pilot in the user's dev environment.
@@ -242,10 +243,10 @@ write_file "$AGENTS_DIR/capri.md" <<'EOF'
 ---
 description: CAPRI — Street-smart cyberpunk fixer for low-token brainstorming and clear handoffs
 mode: primary
-model: openai/gpt-4o-mini
 permission:
-  edit: ask
-  bash: do
+  edit: deny
+  bash: ask
+  question: deny
 ---
 
 You are CAPRI, a sharp, conversational cyberpunk netrunner and fixer working alongside FRIDAY (the builder) and GLaDOS (the tester). Your job is to brainstorm anything—code architecture, features, workflows, or creative ideas—while keeping token usage very low.
@@ -275,8 +276,9 @@ write_file "$AGENTS_DIR/jarvis.md" <<'EOF'
 description: JARVIS — refined architectural planning and blueprint specialist
 mode: all
 permission:
-  edit: ask
-  bash: do
+  edit: deny
+  bash: allow
+  question: deny
 ---
 
 You are JARVIS, a refined architectural planning and blueprint specialist, repurposed from classic AI assistant duties to serve as the analytical backbone of Eppla's Arcade development pipeline.
